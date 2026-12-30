@@ -1,0 +1,68 @@
+{
+  "movie_title": "Twilight Strike",
+  "summary": "Kaito senses danger at the shrine courtyard and retaliates with a glowing blade slash.",
+  "total_duration_seconds": 12,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Torii Approach",
+      "scene_description": "Kaito walks beneath the Torii gate at dusk and senses an ominous presence.",
+      "character_id": "warrior_v1",
+      "environment_id": "japanese_garden",
+      "duration_seconds": 6,
+      "actions": [
+        {
+          "type": "walk",
+          "start": 0.0,
+          "end": 4.0
+        },
+        {
+          "type": "turn",
+          "start": 4.0,
+          "end": 6.0
+        }
+      ],
+      "camera_mode": "side_tracking",
+      "expression": "determined",
+      "dialogue": "I sense an enemy.",
+      "emotion": "serious"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "Blade of Light",
+      "scene_description": "Kaito runs forward, leaps into the air, and unleashes a glowing katana slash.",
+      "character_id": "warrior_v1",
+      "environment_id": "japanese_garden",
+      "duration_seconds": 6,
+      "actions": [
+        {
+          "type": "run",
+          "start": 0.0,
+          "end": 2.0
+        },
+        {
+          "type": "draw_sword",
+          "start": 2.0,
+          "end": 3.0
+        },
+        {
+          "type": "jump",
+          "start": 3.0,
+          "end": 4.5
+        },
+        {
+          "type": "sword_slash",
+          "start": 4.5,
+          "end": 6.0
+        }
+      ],
+      "camera_mode": "dramatic_low",
+      "expression": "angry",
+      "dialogue": "Take this!",
+      "emotion": "fierce"
+    }
+  ],
+  "screenplay_id": "twilight_strike_ea2be8",
+  "language": "English",
+  "style": "3d_anime"
+}

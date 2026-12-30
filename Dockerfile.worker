@@ -1,0 +1,23 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    BLENDER_VERSION=4.2.3 \
+    BLENDER_PATH=/opt/blender/blender
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip wget xz-utils ffmpeg xvfb \
+    libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libglu1-mesa \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN wget -q https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz -O /tmp/blender.tar.xz \
+    && mkdir -p /opt/blender \
+    && tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1 \
+    && rm /tmp/blender.tar.xz
+
+WORKDIR /app
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip3 install --no-cache-dir -r /app/requirements.txt
+
+COPY backend /app
+
+CMD ["xvfb-run", "-a", "celery", "-A", "celery_app.celery_app", "worker", "--loglevel=info", "--concurrency=1"]

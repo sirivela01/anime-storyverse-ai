@@ -1,0 +1,23 @@
+{
+  "character_id": "stone_guardian_5d9f",
+  "name": "Stone Guardian",
+  "role": "prop",
+  "source": "imported",
+  "original_format": ".obj",
+  "height_scale": 1.0,
+  "has_armature": false,
+  "has_shape_keys": false,
+  "rig_name": null,
+  "bones": [],
+  "shape_keys": [],
+  "compatible_actions": [
+    "idle"
+  ],
+  "supported_actions": [
+    "idle"
+  ],
+  "supported_expressions": [
+    "neutral"
+  ],
+  "blend_file": "stone_guardian_5d9f.blend"
+}

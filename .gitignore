@@ -1,0 +1,24 @@
+# Secrets & Environment
+.env
+**/.env
+
+# Local binaries & caches
+tools/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Generated runtime data & large renders
+backend/renders/
+backend/data/audio/
+backend/data/movies/
+backend/data/imports/
+backend/data/ai_shots/
+backend/data/lipsync/
+backend/data/*.db
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/

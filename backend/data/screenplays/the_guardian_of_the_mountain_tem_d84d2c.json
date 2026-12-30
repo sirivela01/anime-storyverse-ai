@@ -1,0 +1,90 @@
+{
+  "movie_title": "The Guardian of the Mountain Temple",
+  "summary": "A young warrior confronts a rival at a mountain temple at sunset, drawing his sword to protect the sacred relic under a stormy twilight sky.",
+  "total_duration_seconds": 36,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Ascent to the Temple",
+      "scene_description": "Kaito walks up the stone steps of the ancient mountain temple at golden sunset.",
+      "character_id": "warrior_v1",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "walk",
+          "start": 0.0,
+          "end": 9.0
+        },
+        {
+          "type": "idle",
+          "start": 9.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "follow_dynamic",
+      "expression": "determined",
+      "lighting_mood": "sunset_golden",
+      "dialogue": "I must protect the sacred relic.",
+      "emotion": "resolute"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "The Rival Appears",
+      "scene_description": "Ren steps out from behind the archway and challenges Kaito, leading to a fierce sword clash.",
+      "character_id": "warrior_v2",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "walk",
+          "start": 0.0,
+          "end": 4.0
+        },
+        {
+          "type": "draw_sword",
+          "start": 4.0,
+          "end": 7.0
+        },
+        {
+          "type": "sword_slash",
+          "start": 7.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "closeup_clash",
+      "expression": "angry",
+      "lighting_mood": "sunset_golden",
+      "dialogue": "Your journey ends here, Kaito.",
+      "emotion": "hostile"
+    },
+    {
+      "scene_number": 3,
+      "scene_title": "Standing Firm",
+      "scene_description": "After a fierce strike knocks the rival back, Kaito stands firm under the stormy twilight sky.",
+      "character_id": "warrior_v1",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "turn",
+          "start": 0.0,
+          "end": 3.0
+        },
+        {
+          "type": "idle",
+          "start": 3.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "dramatic_low",
+      "expression": "determined",
+      "lighting_mood": "battle_storm",
+      "dialogue": "This temple will never fall.",
+      "emotion": "triumphant"
+    }
+  ],
+  "screenplay_id": "the_guardian_of_the_mountain_tem_d84d2c",
+  "language": "English",
+  "style": "3d_anime"
+}

@@ -1,0 +1,90 @@
+{
+  "movie_title": "The Guardian of the Mountain Temple",
+  "summary": "A young warrior ascends a mountain temple at sunset, confronts a rival shadow warrior, and defends the sacred relic.",
+  "total_duration_seconds": 36,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_title": "Ascent to the Temple",
+      "scene_description": "Kaito walks up the stone steps of the mountain temple at golden sunset to protect the sacred relic.",
+      "character_id": "warrior_v1",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "walk",
+          "start": 0.0,
+          "end": 9.0
+        },
+        {
+          "type": "idle",
+          "start": 9.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "follow_dynamic",
+      "expression": "determined",
+      "lighting_mood": "sunset_golden",
+      "dialogue": "I must protect the sacred temple at all costs.",
+      "emotion": "focused"
+    },
+    {
+      "scene_number": 2,
+      "scene_title": "The Rival Appears",
+      "scene_description": "A rival shadow warrior steps out from behind the archway, both draw swords and clash fiercely.",
+      "character_id": "warrior_v2",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "walk",
+          "start": 0.0,
+          "end": 3.0
+        },
+        {
+          "type": "draw_sword",
+          "start": 3.0,
+          "end": 6.0
+        },
+        {
+          "type": "sword_slash",
+          "start": 6.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "closeup_clash",
+      "expression": "angry",
+      "lighting_mood": "sunset_golden",
+      "dialogue": "You cannot stop me, Kaito!",
+      "emotion": "aggressive"
+    },
+    {
+      "scene_number": 3,
+      "scene_title": "Standing Firm",
+      "scene_description": "After a fierce strike, the hero stands firm under the stormy twilight sky and declares victory.",
+      "character_id": "warrior_v1",
+      "environment_id": "mountain_temple",
+      "duration_seconds": 12,
+      "actions": [
+        {
+          "type": "turn",
+          "start": 0.0,
+          "end": 3.0
+        },
+        {
+          "type": "idle",
+          "start": 3.0,
+          "end": 12.0
+        }
+      ],
+      "camera_mode": "dramatic_low",
+      "expression": "determined",
+      "lighting_mood": "battle_storm",
+      "dialogue": "This temple will never fall.",
+      "emotion": "victorious"
+    }
+  ],
+  "screenplay_id": "the_guardian_of_the_mountain_tem_b498e1",
+  "language": "English",
+  "style": "3d_anime"
+}

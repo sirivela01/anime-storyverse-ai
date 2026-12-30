@@ -1,0 +1,145 @@
+name: Render Anime Episode (Parallel Blender + FFmpeg)
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_text:
+        description: "Your anime story / script"
+        required: true
+        default: "At dusk in the night battlefield, Kaito faces his rival Ren. They draw their swords, clash in a storm of sparks, and Kaito delivers the final strike."
+      language:
+        description: "Dialogue language (English, Telugu, Hindi)"
+        required: true
+        default: "English"
+      duration_seconds:
+        description: "Target duration in seconds (12 - 60)"
+        required: true
+        default: "24"
+      fps:
+        description: "Frames per second (12 for anime-on-twos, 24 for smooth)"
+        required: true
+        default: "12"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install Python dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Generate Screenplay JSON via Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python backend/github_render_cli.py plan \
+            --story-text "${{ github.event.inputs.story_text }}" \
+            --language "${{ github.event.inputs.language }}" \
+            --duration "${{ github.event.inputs.duration_seconds }}" \
+            --out-json screenplay.json
+
+      - name: Build Scene Matrix
+        id: set-matrix
+        run: |
+          python -c "import json; sp=json.load(open('screenplay.json')); idxs=list(range(len(sp['scenes']))); print(f'matrix={json.dumps(idxs)}')" >> $GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenplay-json
+          path: screenplay.json
+
+  render-scene:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scene_index: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: screenplay-json
+
+      - name: Install Blender 4.2, FFmpeg & Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb wget xz-utils libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libglu1-mesa
+          wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/blender.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          rm /tmp/blender.tar.xz
+          pip install -r backend/requirements.txt
+
+      - name: Render Scene ${{ matrix.scene_index }}
+        env:
+          BLENDER_PATH: /opt/blender/blender
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          xvfb-run -a python backend/github_render_cli.py render-scene \
+            --screenplay-json screenplay.json \
+            --scene-index "${{ matrix.scene_index }}" \
+            --fps "${{ github.event.inputs.fps }}" \
+            --width 960 \
+            --height 540
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-output-${{ matrix.scene_index }}
+          path: |
+            backend/renders/*.mp4
+            backend/renders/gh_meta_*.json
+            backend/data/audio/*.mp3
+
+  assemble:
+    needs: render-scene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: screenplay-json
+
+      - name: Download all rendered scenes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: scene-output-*
+          merge-multiple: true
+          path: downloaded-scenes
+
+      - name: Install FFmpeg & Python deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r backend/requirements.txt
+          mkdir -p backend/renders backend/data/audio
+          find downloaded-scenes -name "*.mp4" -exec cp {} backend/renders/ \;
+          find downloaded-scenes -name "gh_meta_*.json" -exec cp {} backend/renders/ \;
+          find downloaded-scenes -name "*.mp3" -exec cp {} backend/data/audio/ \; || true
+
+      - name: Stitch Final Anime Movie MP4
+        run: |
+          python backend/github_render_cli.py assemble --screenplay-json screenplay.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-anime-movie
+          path: |
+            backend/data/movies/*.mp4
+            backend/data/movies/*.srt

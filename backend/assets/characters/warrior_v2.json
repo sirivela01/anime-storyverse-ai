@@ -1,0 +1,49 @@
+{
+  "character_id": "warrior_v2",
+  "name": "Ren (Crimson Ronin)",
+  "height_scale": 1.06,
+  "hair_color": "#d9dce8",
+  "eye_color": "#ff3b5c",
+  "jacket_color": "#2b1218",
+  "accent_color": "#e6a825",
+  "rig_name": "AnimeHeroRig",
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "thigh.R",
+    "shin.R",
+    "foot.R"
+  ],
+  "supported_actions": [
+    "idle",
+    "walk",
+    "run",
+    "jump",
+    "turn",
+    "draw_sword",
+    "sword_slash"
+  ],
+  "supported_expressions": [
+    "neutral",
+    "happy",
+    "angry",
+    "determined",
+    "surprised"
+  ],
+  "blend_file": "warrior_v2.blend"
+}
